@@ -1,0 +1,499 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Lumaria | Mi espacio creativo</title>
+
+    <link rel="stylesheet" href="estilos/global.css">
+    <link rel="stylesheet" href="estilos/aplicacion.css">
+    <link rel="stylesheet" href="estilos/perfil.css">
+    <link rel="stylesheet" href="estilos/biblioteca.css">
+    <link rel="stylesheet" href="estilos/proyectos.css">
+    <link rel="stylesheet" href="estilos/escritura.css">
+    <link rel="stylesheet" href="estilos/editor.css">
+    <link rel="stylesheet" href="estilos/personajes.css">
+    <link rel="stylesheet" href="estilos/muro-creativo.css">
+    <link rel="stylesheet" href="estilos/importar-exportar.css">
+    <link rel="stylesheet" href="estilos/musica.css">
+
+    <!-- ICONOS -->
+    <script src="https://unpkg.com/lucide@0.468.0/dist/umd/lucide.min.js" defer></script>
+    <script src="librerias/tinymce/js/tinymce/tinymce.min.js" defer></script>
+    <script src="librerias/mammoth.js" defer></script>
+    <script src="librerias/docx.js" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/dompurify@3/dist/purify.min.js" defer></script>
+
+</head>
+
+<body>
+
+    <!-- PANTALLA DE BIENVENIDA -->
+
+    <section id="bienvenida" class="bienvenida" hidden>
+
+        <a href="index.html" class="volver-inicio">
+            <i data-lucide="arrow-left"></i>
+            Volver al inicio
+        </a>
+
+        <div class="marca marca-bienvenida">
+            <span class="simbolo">✦</span>
+            Lumaria
+        </div>
+
+        <div class="tarjeta-perfil">
+
+            <span class="etiqueta">UN NUEVO COMIENZO</span>
+
+            <h1>Todo comienza contigo.</h1>
+
+            <p class="descripcion-perfil">
+                Personaliza tu espacio antes de dar vida
+                a tus historias.
+            </p>
+
+            <form id="formulario-perfil">
+
+                <div class="selector-foto">
+
+                    <label for="archivo-foto" class="avatar-perfil">
+
+                        <img id="vista-foto" alt="Tu fotografía" hidden>
+
+                        <i id="icono-avatar" data-lucide="user-round"></i>
+
+                        <span class="icono-camara">
+                            <i data-lucide="camera"></i>
+                        </span>
+
+                    </label>
+
+                    <input
+                        type="file"
+                        id="archivo-foto"
+                        accept="image/png,image/jpeg,image/webp"
+                        hidden
+                    >
+
+                    <label for="archivo-foto" class="texto-foto">
+                        Añadir fotografía
+                    </label>
+
+                    <small>Opcional</small>
+
+                </div>
+
+                <div class="campo-perfil">
+
+                    <label for="nombre-perfil">
+                        ¿Cómo quieres que te llamemos?
+                    </label>
+
+                    <input
+                        type="text"
+                        id="nombre-perfil"
+                        placeholder="Tu nombre o apodo"
+                        maxlength="30"
+                        autocomplete="nickname"
+                        required
+                    >
+
+                </div>
+
+                <button type="submit" class="boton boton-principal boton-crear-perfil">
+
+                    <span id="texto-boton-perfil">
+                        Crear mi espacio
+                    </span>
+
+                    <i data-lucide="arrow-right"></i>
+
+                </button>
+
+                <button
+                    type="button"
+                    id="cancelar-perfil"
+                    class="boton boton-secundario"
+                    hidden
+                >
+                    Cancelar
+                </button>
+
+                <p class="aviso-perfil">
+                    <i data-lucide="shield-check"></i>
+                    Tu perfil se almacena en este navegador.
+                </p>
+
+            </form>
+
+        </div>
+
+        <div class="firma-bienvenida">
+            BISMUTH WORKS · LUMARIA V1
+        </div>
+
+    </section>
+
+
+    <!-- PLATAFORMA PRINCIPAL -->
+
+    <div id="plataforma" class="plataforma" hidden>
+
+        <header class="barra-superior">
+
+            <a href="index.html" class="marca">
+                <span class="simbolo">✦</span>
+                Lumaria
+            </a>
+
+            <div class="acciones-superiores">
+
+                <button
+    class="boton-icono"
+    id="abrir-musica"
+    title="Lumaria Radio"
+    aria-label="Lumaria Radio"
+    aria-expanded="false"
+>
+    <i data-lucide="headphones"></i>
+</button>
+
+                <div class="contenedor-menu-perfil">
+
+                    <button id="boton-perfil" class="boton-perfil" aria-expanded="false">
+
+                        <span class="avatar-pequeno">
+
+                            <img id="foto-usuario" alt="" hidden>
+
+                            <i id="icono-usuario" data-lucide="user-round"></i>
+
+                        </span>
+
+                        <span id="nombre-usuario"></span>
+
+                        <i data-lucide="chevron-down"></i>
+
+                    </button>
+
+                    <div id="menu-perfil" class="menu-perfil" hidden>
+
+                        <button id="editar-perfil">
+                            <i data-lucide="user-round-pen"></i>
+                            Editar perfil
+                        </button>
+
+                        <a href="index.html">
+                            <i data-lucide="home"></i>
+                            Página principal
+                        </a>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </header>
+
+
+        <!-- CONTENIDO DINAMICO -->
+
+        <main id="contenido-principal" class="contenido-principal">
+
+            <section class="cabecera-biblioteca">
+
+                <span class="etiqueta">TU UNIVERSO CREATIVO</span>
+
+                <h1>
+                    Hola, <span id="saludo-usuario"></span>.
+                </h1>
+
+                <p>
+                    Cada gran historia comienza con una idea.
+                    ¿Qué vamos a crear hoy?
+                </p>
+
+                <div class="aviso-almacenamiento">
+    <span class="aviso-icono">ⓘ</span>
+
+    <div>
+        <h4>Sobre el guardado de tus proyectos</h4>
+        <p>
+            Tus proyectos se guardan automáticamente en el navegador
+            que utilizas, no en la nube. Si cambias de dispositivo,
+            navegador o eliminas los datos de navegación, podrías
+            perder tu trabajo. Te recomendamos exportar tus proyectos
+            periódicamente para conservar una copia de seguridad.
+        </p>
+    </div>
+</div>
+
+            </section>
+
+            
+<section id="biblioteca" class="biblioteca">
+
+    <div class="titulo-biblioteca">
+
+        <div>
+            <h2>Mi biblioteca</h2>
+            <span id="contador-proyectos" class="contador-proyectos">
+                0 proyectos
+            </span>
+        </div>
+
+        <div class="acciones-biblioteca">
+
+    <button
+        id="importar-proyecto-biblioteca"
+        class="boton boton-importar-biblioteca">
+
+        <i data-lucide="upload"></i>
+        Importar proyecto
+
+    </button>
+
+    <button
+        id="nuevo-proyecto"
+        class="boton boton-principal">
+
+        <i data-lucide="plus"></i>
+        Nuevo proyecto
+
+    </button>
+
+</div>
+
+    </div>
+
+    <div class="herramientas-biblioteca">
+
+        <div class="buscador-proyectos">
+            <i data-lucide="search"></i>
+
+            <input
+                type="search"
+                id="buscar-proyecto"
+                placeholder="Buscar entre tus historias..."
+                aria-label="Buscar proyectos"
+            >
+        </div>
+
+        <select id="filtro-proyectos" aria-label="Filtrar proyectos">
+            <option value="">Todos los proyectos</option>
+            <option value="Novela">Novelas</option>
+            <option value="Serie">Series</option>
+            <option value="Comic">Cómics</option>
+            <option value="Guion">Guiones</option>
+            <option value="Universo">Universos</option>
+            <option value="Libre">Proyectos libres</option>
+        </select>
+
+    </div>
+
+    <div id="cuadricula-proyectos" class="cuadricula-proyectos"></div>
+
+    <div id="biblioteca-vacia" class="biblioteca-vacia" hidden>
+
+        <div class="icono-biblioteca">
+            <i data-lucide="library-big"></i>
+        </div>
+
+        <h2 id="titulo-biblioteca-vacia">
+            Un universo por escribir.
+        </h2>
+
+        <p id="descripcion-biblioteca-vacia">
+            Aquí vivirán tus historias, personajes,
+            ideas y mundos por descubrir.
+        </p>
+
+        <button id="primer-proyecto" class="boton boton-principal">
+            <i data-lucide="plus"></i>
+            Crear mi primer proyecto
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- VENTANA PARA CREAR Y EDITAR PROYECTOS -->
+
+<dialog id="modal-proyecto" class="modal-proyecto">
+
+    <div class="encabezado-modal">
+
+        <div>
+            <span class="etiqueta">UN NUEVO UNIVERSO</span>
+            <h2 id="titulo-modal-proyecto">Nuevo proyecto</h2>
+        </div>
+
+        <button
+            id="cerrar-modal-proyecto"
+            class="boton-icono"
+            aria-label="Cerrar"
+        >
+            <i data-lucide="x"></i>
+        </button>
+
+    </div>
+
+    <form id="formulario-proyecto">
+
+        <div class="contenido-modal-proyecto">
+
+            <div class="selector-portada">
+
+                <label for="archivo-portada" class="portada-editor">
+
+                    <img id="vista-portada" alt="Portada" hidden>
+
+                    <div id="portada-predeterminada">
+                        <i data-lucide="image-plus"></i>
+                        <span>Añadir portada</span>
+                        <small>PNG, JPG o WebP</small>
+                    </div>
+
+                </label>
+
+                <input
+                    type="file"
+                    id="archivo-portada"
+                    accept="image/png,image/jpeg,image/webp"
+                    hidden
+                >
+
+                <button
+                    type="button"
+                    id="quitar-portada"
+                    class="boton boton-secundario"
+                >
+                    Quitar portada
+                </button>
+
+            </div>
+
+            <div class="campos-proyecto">
+
+                <div class="campo-proyecto">
+
+                    <label for="nombre-proyecto">
+                        Nombre del proyecto
+                    </label>
+
+                    <input
+                        id="nombre-proyecto"
+                        type="text"
+                        maxlength="80"
+                        placeholder="El nombre de tu historia"
+                        required
+                    >
+
+                </div>
+
+                <div class="campo-proyecto">
+
+                    <label for="tipo-proyecto">
+                        Tipo de proyecto
+                    </label>
+
+                    <select id="tipo-proyecto">
+                        <option value="Novela">Novela</option>
+                        <option value="Serie">Serie</option>
+                        <option value="Comic">Cómic</option>
+                        <option value="Guion">Guion</option>
+                        <option value="Universo">Universo</option>
+                        <option value="Libre">Proyecto libre</option>
+                    </select>
+
+                </div>
+
+                <div class="campo-proyecto">
+
+                    <label for="descripcion-proyecto">
+                        Descripción
+                    </label>
+
+                    <textarea
+                        id="descripcion-proyecto"
+                        rows="5"
+                        maxlength="1000"
+                        placeholder="¿De qué trata tu universo?"
+                    ></textarea>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <div class="acciones-modal">
+
+            <button
+                type="button"
+                id="cancelar-proyecto"
+                class="boton boton-secundario"
+            >
+                Cancelar
+            </button>
+
+            <button
+                type="submit"
+                class="boton boton-principal"
+                id="guardar-proyecto"
+            >
+                <i data-lucide="check"></i>
+                <span id="texto-guardar-proyecto">
+                    Crear proyecto
+                </span>
+            </button>
+
+        </div>
+
+    </form>
+
+</dialog>
+
+        </main>
+
+    </div>
+
+
+    <!-- NOTIFICACIONES -->
+
+    <div id="notificacion" class="notificacion" role="status" hidden>
+        <i data-lucide="info"></i>
+        <span id="mensaje-notificacion"></span>
+    </div>
+
+
+    <!-- FUNCIONES -->
+
+    <!-- FUNCIONES -->
+
+<script src="funciones/almacenamiento.js" defer></script>
+<script src="funciones/perfil.js" defer></script>
+<script src="funciones/biblioteca.js" defer></script>
+<script src="funciones/proyectos.js" defer></script>
+<script src="funciones/escritura.js" defer></script>
+<script src="funciones/importar-exportar.js" defer></script>
+<script src="funciones/editor.js" defer></script>
+<script src="funciones/personajes.js" defer></script>
+<script src="funciones/muro-creativo.js" defer></script>
+<script src="funciones/aplicacion.js" defer></script>
+
+<script src="funciones/musica.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", iniciarMusica);
+</script>
+
+
+</body>
+</html>

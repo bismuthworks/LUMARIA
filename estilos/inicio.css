@@ -1,0 +1,541 @@
+
+/* ENCABEZADO */
+
+.encabezado {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+
+    background: rgba(28, 28, 38, 0.92);
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--borde);
+}
+
+.navegacion {
+    min-height: 78px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 25px;
+}
+
+.enlaces {
+    display: flex;
+    gap: 32px;
+}
+
+.enlaces a {
+    color: var(--texto-secundario);
+    font-size: 14px;
+    transition: var(--transicion);
+}
+
+.enlaces a:hover {
+    color: var(--acento);
+}
+
+/* PRESENTACION PRINCIPAL */
+
+.presentacion {
+    min-height: 650px;
+
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    gap: 55px;
+
+    padding-block: 100px;
+}
+
+.presentacion h1 {
+    font-size: clamp(38px, 4.5vw, 64px);
+    line-height: 1.13;
+    letter-spacing: -2.5px;
+    margin-block: 20px;
+}
+
+.presentacion h1 span {
+    color: var(--acento);
+}
+
+.presentacion-texto p {
+    color: var(--texto-secundario);
+    font-size: 16px;
+    max-width: 500px;
+}
+
+.acciones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-block: 30px 20px;
+}
+
+.presentacion-texto small {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* VISTA PREVIA */
+
+.vista-previa {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 16px;
+    box-shadow: 0 30px 70px rgba(0, 0, 0, 0.3);
+    overflow: hidden;
+
+    transform: perspective(1400px) rotateY(-5deg);
+    transition: 0.4s ease;
+}
+
+.vista-previa:hover {
+    transform: perspective(1400px) rotateY(0deg)
+               translateY(-5px);
+}
+
+.ventana-superior {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+
+    padding: 14px 18px;
+    background: #32323f;
+    border-bottom: 1px solid var(--borde);
+
+    color: var(--texto-secundario);
+    font-size: 10px;
+}
+
+.puntos {
+    display: flex;
+    gap: 6px;
+}
+
+.puntos span {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #777384;
+}
+
+.puntos span:first-child {
+    background: #c88c91;
+}
+
+.puntos span:nth-child(2) {
+    background: #d8bd87;
+}
+
+.puntos span:nth-child(3) {
+    background: #91b29a;
+}
+
+.ventana-interior {
+    display: grid;
+    grid-template-columns: 125px 1fr;
+    min-height: 360px;
+}
+
+.menu-demostracion {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+
+    padding: 16px 10px;
+    background: #24242f;
+    border-right: 1px solid var(--borde);
+
+    font-size: 10px;
+}
+
+.menu-demostracion strong {
+    color: var(--acento);
+    font-size: 15px;
+    margin-bottom: 18px;
+}
+
+.menu-demostracion span {
+    padding: 9px;
+    border-radius: 6px;
+    color: var(--texto-secundario);
+}
+
+.menu-demostracion .seleccion {
+    background: var(--seleccion);
+    color: var(--acento);
+}
+
+.contenido-demostracion {
+    padding: 16px;
+    background: var(--fondo);
+    min-width: 0;
+}
+
+.portada-demostracion {
+    padding: 24px 18px;
+    border-radius: 10px;
+
+    background: linear-gradient(
+        120deg,
+        #393047,
+        #454052,
+        #303c40
+    );
+}
+
+.portada-demostracion small {
+    font-size: 8px;
+    letter-spacing: 2px;
+    color: var(--acento);
+}
+
+.portada-demostracion h2 {
+    font-size: 20px;
+    line-height: 1.3;
+    margin-block: 7px;
+}
+
+.portada-demostracion p {
+    font-size: 10px;
+    color: var(--texto-secundario);
+}
+
+.tarjetas-demostracion {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-block: 12px;
+}
+
+.tarjetas-demostracion div {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 8px;
+    padding: 10px;
+
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.tarjetas-demostracion span {
+    color: var(--acento);
+    font-size: 12px;
+}
+
+.tarjetas-demostracion strong {
+    font-size: 10px;
+}
+
+.tarjetas-demostracion small {
+    color: var(--texto-secundario);
+    font-size: 8px;
+}
+
+.papel-demostracion {
+    background: var(--papel);
+    color: var(--tinta);
+    font-family: var(--fuente-documento);
+
+    padding: 20px;
+    border-radius: 5px;
+}
+
+.papel-demostracion h3 {
+    font-size: 17px;
+    margin-bottom: 8px;
+}
+
+.papel-demostracion p {
+    font-size: 11px;
+}
+
+.linea {
+    height: 3px;
+    background: #d8cfc1;
+    border-radius: 3px;
+    margin-top: 9px;
+}
+
+.linea.corta {
+    width: 65%;
+}
+
+/* SECCION DE HERRAMIENTAS */
+
+.seccion-herramientas {
+    background: #20202b;
+    border-block: 1px solid var(--borde);
+    padding-block: 100px;
+}
+
+.titulo-seccion {
+    text-align: center;
+    margin-bottom: 50px;
+}
+
+.titulo-seccion h2,
+.nosotros h2,
+.invitacion h2 {
+    font-size: clamp(28px, 3vw, 42px);
+    letter-spacing: -1.5px;
+    line-height: 1.2;
+    margin-block: 15px;
+}
+
+.titulo-seccion p,
+.nosotros p,
+.invitacion p {
+    color: var(--texto-secundario);
+}
+
+.cuadricula-herramientas {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.tarjeta {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: var(--radio);
+
+    padding: 30px;
+    min-height: 225px;
+
+    transition: var(--transicion);
+}
+
+.tarjeta:hover {
+    transform: translateY(-6px);
+    border-color: rgba(184, 161, 237, 0.4);
+    box-shadow: var(--sombra);
+}
+
+.icono {
+    width: 48px;
+    height: 48px;
+
+    display: grid;
+    place-items: center;
+
+    background: var(--seleccion);
+    color: var(--acento);
+
+    border-radius: 12px;
+    font-weight: 700;
+    font-size: 16px;
+
+    margin-bottom: 20px;
+}
+
+.tarjeta h3 {
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.tarjeta p {
+    font-size: 14px;
+    color: var(--texto-secundario);
+}
+
+.estado {
+    display: inline-block;
+    color: var(--acento);
+    font-size: 11px;
+    margin-top: 15px;
+}
+
+/* BISMUTH WORKS */
+
+.nosotros {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr;
+    align-items: center;
+    gap: 80px;
+
+    padding-block: 110px;
+}
+
+.nosotros p {
+    margin-top: 18px;
+    max-width: 550px;
+}
+
+.identidad-empresa {
+    min-height: 260px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 20px;
+}
+
+.simbolo-empresa {
+    color: var(--acento);
+    font-size: 90px;
+    line-height: 1;
+}
+
+.identidad-empresa h3 {
+    font-size: 28px;
+    letter-spacing: 5px;
+}
+
+.identidad-empresa > span:last-child {
+    color: var(--texto-secundario);
+    font-size: 11px;
+}
+
+/* INVITACION FINAL */
+
+.invitacion {
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 22px;
+
+    padding: 65px 25px;
+    margin-bottom: 100px;
+
+    text-align: center;
+}
+
+.invitacion .boton {
+    margin-block: 28px 18px;
+}
+
+.invitacion small {
+    display: block;
+    font-size: 12px;
+    color: var(--texto-secundario);
+}
+
+/* PIE DE PAGINA */
+
+.pie-pagina {
+    border-top: 1px solid var(--borde);
+    padding-block: 30px;
+}
+
+.pie-interior {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.pie-interior p,
+.pie-interior small {
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+/* ADAPTACION A TABLETAS */
+
+@media (max-width: 950px) {
+
+    .presentacion {
+        grid-template-columns: 1fr;
+        padding-block: 70px;
+    }
+
+    .presentacion-texto {
+        max-width: 650px;
+    }
+
+    .vista-previa {
+        transform: none;
+        max-width: 700px;
+        width: 100%;
+        margin-inline: auto;
+    }
+
+    .vista-previa:hover {
+        transform: translateY(-4px);
+    }
+
+    .cuadricula-herramientas {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .nosotros {
+        gap: 35px;
+    }
+}
+
+/* ADAPTACION A CELULARES */
+
+@media (max-width: 600px) {
+
+    .navegacion {
+        min-height: 68px;
+    }
+
+    .enlaces {
+        display: none;
+    }
+
+    .marca {
+        font-size: 22px;
+    }
+
+    .navegacion .boton {
+        padding: 10px 16px;
+        font-size: 12px;
+    }
+
+    .presentacion {
+        padding-block: 55px;
+        gap: 35px;
+    }
+
+    .presentacion h1 {
+        letter-spacing: -1.5px;
+    }
+
+    .acciones {
+        flex-direction: column;
+    }
+
+    .ventana-interior {
+        grid-template-columns: 1fr;
+    }
+
+    .menu-demostracion {
+        display: none;
+    }
+
+    .contenido-demostracion {
+        padding: 12px;
+    }
+
+    .cuadricula-herramientas {
+        grid-template-columns: 1fr;
+    }
+
+    .seccion-herramientas {
+        padding-block: 65px;
+    }
+
+    .nosotros {
+        grid-template-columns: 1fr;
+        padding-block: 65px;
+    }
+
+    .invitacion {
+        padding: 45px 20px;
+        margin-bottom: 60px;
+    }
+
+    .pie-interior {
+        flex-direction: column;
+        text-align: center;
+    }
+}

@@ -1,0 +1,216 @@
+
+/* EDITOR DE LUMARIA */
+
+.editor-lumaria {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    min-width: 0;
+}
+
+/* ENCABEZADO */
+
+.cabecera-editor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+}
+
+.titulo-editor {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    min-width: 0;
+}
+
+.titulo-editor h1 {
+    font-size: 24px;
+    overflow-wrap: anywhere;
+}
+
+.titulo-editor p {
+    color: var(--texto-secundario);
+    font-size: 12px;
+    margin-top: 5px;
+}
+
+.acciones-editor {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+/* ESTADO DEL GUARDADO */
+
+.estado-editor {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 12px;
+    color: var(--acento);
+}
+
+.estado-editor svg {
+    width: 17px;
+}
+
+/* CONTENEDOR DEL EDITOR */
+
+.superficie-editor {
+    min-width: 0;
+    background: #17171f;
+    border: 1px solid var(--borde);
+    border-radius: 14px;
+    overflow: hidden;
+}
+
+.superficie-editor .tox-tinymce {
+    border: none !important;
+    border-radius: 0 !important;
+}
+
+/* BARRA INFERIOR */
+
+.pie-editor {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    padding: 12px 16px;
+
+    background: var(--panel);
+    border: 1px solid var(--borde);
+    border-radius: 10px;
+
+    color: var(--texto-secundario);
+    font-size: 12px;
+}
+
+.controles-zoom {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.controles-zoom button {
+    background: transparent;
+    color: var(--acento);
+    border: none;
+    padding: 5px;
+}
+
+.controles-zoom svg {
+    width: 17px;
+}
+
+/* MODO CONCENTRACION */
+
+body.modo-concentracion .espacio-proyecto {
+    grid-template-columns: minmax(0, 1fr);
+}
+
+body.modo-concentracion .menu-proyecto {
+    display: none;
+}
+
+body.modo-concentracion .area-proyecto {
+    max-width: 1600px;
+    margin-inline: auto;
+}
+
+/* ADAPTACION MOVIL */
+
+@media (max-width: 650px) {
+
+    .cabecera-editor {
+        align-items: flex-start;
+    }
+
+    .titulo-editor h1 {
+        font-size: 19px;
+    }
+
+    .acciones-editor {
+        width: 100%;
+    }
+
+    .pie-editor {
+        font-size: 11px;
+    }
+}
+
+
+/* PERSONALIZACION DE TINYMCE */
+
+.tox.tox-tinymce,
+.tox .tox-editor-header,
+.tox .tox-menubar,
+.tox .tox-toolbar,
+.tox .tox-toolbar__primary,
+.tox .tox-toolbar__overflow,
+.tox .tox-statusbar {
+    background: #2b2b38 !important;
+}
+
+.tox .tox-toolbar-overlord {
+    background: #2b2b38 !important;
+}
+
+/* BOTONES */
+
+.tox .tox-tbtn {
+    color: #efedf5 !important;
+    border-radius: 6px !important;
+}
+
+.tox .tox-tbtn svg {
+    fill: #d5cde5 !important;
+}
+
+.tox .tox-tbtn:hover,
+.tox .tox-mbtn:hover {
+    background: #393047 !important;
+}
+
+.tox .tox-tbtn--enabled,
+.tox .tox-tbtn--enabled:hover {
+    background: #b8a1ed !important;
+}
+
+.tox .tox-tbtn--enabled svg {
+    fill: #1c1c26 !important;
+}
+
+/* SELECTORES */
+
+.tox .tox-tbtn--select {
+    background: #393047 !important;
+}
+
+/* MENUS DESPLEGABLES */
+
+.tox .tox-menu,
+.tox .tox-collection,
+.tox .tox-dialog {
+    background: #2b2b38 !important;
+    border-color: #424252 !important;
+}
+
+.tox .tox-collection__item--active {
+    background: #393047 !important;
+}
+
+/* BORDES */
+
+.tox .tox-edit-area::before {
+    border: none !important;
+}
+
+.tox .tox-toolbar__group {
+    border-color: #424252 !important;
+}

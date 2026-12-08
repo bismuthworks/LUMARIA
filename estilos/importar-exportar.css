@@ -1,0 +1,148 @@
+/* MÓDULO DE IMPORTACIÓN Y EXPORTACIÓN */
+
+.modulo-exportacion {
+    padding: 35px;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+
+/* ENCABEZADO */
+
+.encabezado-exportacion {
+    margin-bottom: 35px;
+}
+
+.encabezado-exportacion span {
+    color: #b8a1ed;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.encabezado-exportacion h1 {
+    font-size: 32px;
+    color: #efedf5;
+    margin: 12px 0;
+}
+
+.encabezado-exportacion p {
+    color: #aaa6b8;
+    font-size: 15px;
+}
+
+/* TARJETAS */
+
+.tarjetas-exportacion {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+}
+
+.tarjeta-exportacion {
+    background: #2b2b38;
+    border: 1px solid #3d3d4c;
+    border-radius: 18px;
+    padding: 28px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+    transition: transform 0.2s, border-color 0.2s;
+}
+
+.tarjeta-exportacion:hover {
+    transform: translateY(-3px);
+    border-color: #655878;
+}
+
+.icono-exportacion {
+    width: 58px;
+    height: 58px;
+    background: #393047;
+    border-radius: 14px;
+    display: grid;
+    place-items: center;
+    color: #b8a1ed;
+}
+
+.icono-exportacion svg {
+    width: 28px;
+    height: 28px;
+}
+
+.tarjeta-exportacion h2 {
+    color: #efedf5;
+    font-size: 22px;
+    margin: 0;
+}
+
+.tarjeta-exportacion p {
+    color: #aaa6b8;
+    font-size: 14px;
+    line-height: 1.7;
+    margin: 0;
+    flex: 1;
+}
+
+/* FORMATO DEL ARCHIVO */
+
+.formato-exportacion {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 15px;
+    border-radius: 10px;
+    background: #23232e;
+    color: #b8a1ed;
+    font-size: 13px;
+}
+
+.tarjeta-exportacion button {
+    width: 100%;
+    justify-content: center;
+}
+
+.tarjeta-exportacion button:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+/* AVISO DE PRIVACIDAD */
+
+.aviso-exportacion {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+    padding: 20px;
+    margin-top: 25px;
+    background: #252530;
+    border-radius: 12px;
+    color: #aaa6b8;
+    font-size: 13px;
+}
+
+.aviso-exportacion svg {
+    color: #b8a1ed;
+    flex-shrink: 0;
+}
+
+.aviso-exportacion p {
+    margin: 0;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 750px) {
+
+    .tarjetas-exportacion {
+        grid-template-columns: 1fr;
+    }
+
+    .modulo-exportacion {
+        padding: 20px;
+    }
+
+    .encabezado-exportacion h1 {
+        font-size: 26px;
+    }
+
+}

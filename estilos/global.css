@@ -1,0 +1,246 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+/* IDENTIDAD VISUAL DE LUMARIA */
+
+:root {
+    --fondo: #1c1c26;
+    --panel: #2b2b38;
+    --seleccion: #393047;
+    --acento: #b8a1ed;
+    --texto: #efedf5;
+    --texto-secundario: #aaa7b8;
+
+    --papel: #f6f0e4;
+    --tinta: #403a34;
+
+    --nota-amarilla: #f0dca1;
+    --nota-violeta: #d6c9e8;
+    --nota-verde: #c8d9c1;
+    --nota-rosa: #e9c3bd;
+    --nota-azul: #c4d9e9;
+    --nota-crema: #f2eadb;
+
+    --borde: rgba(255, 255, 255, 0.08);
+    --sombra: 0 12px 35px rgba(0, 0, 0, 0.18);
+
+    --radio: 14px;
+    --transicion: 0.22s ease;
+
+    --fuente: 'Inter', Arial, sans-serif;
+    --fuente-documento: Georgia, serif;
+}
+
+/* CONFIGURACION GENERAL */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    background: var(--fondo);
+    color: var(--texto);
+    font-family: var(--fuente);
+    line-height: 1.6;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button,
+input,
+textarea,
+select {
+    font: inherit;
+}
+
+button {
+    cursor: pointer;
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+::selection {
+    background: var(--acento);
+    color: var(--fondo);
+}
+
+:focus-visible {
+    outline: 2px solid var(--acento);
+    outline-offset: 4px;
+}
+
+/* CONTENEDORES */
+
+.contenedor {
+    width: min(1200px, 90%);
+    margin-inline: auto;
+}
+
+/* BOTONES GENERALES */
+
+.boton {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+
+    padding: 13px 23px;
+
+    border: 1px solid transparent;
+    border-radius: 10px;
+
+    font-size: 14px;
+    font-weight: 600;
+
+    transition: var(--transicion);
+}
+
+.boton-principal {
+    background: var(--acento);
+    color: var(--fondo);
+}
+
+.boton-principal:hover {
+    background: #cbb9f5;
+    transform: translateY(-2px);
+    box-shadow: var(--sombra);
+}
+
+.boton-secundario {
+    background: transparent;
+    border-color: var(--borde);
+    color: var(--texto);
+}
+
+.boton-secundario:hover {
+    background: var(--panel);
+    border-color: var(--acento);
+}
+
+.boton:active {
+    transform: scale(0.97);
+}
+
+/* MARCA */
+
+.marca {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    font-size: 25px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.simbolo {
+    color: var(--acento);
+    font-size: 30px;
+}
+
+.etiqueta {
+    color: var(--acento);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+/* BARRA DE DESPLAZAMIENTO */
+
+::-webkit-scrollbar {
+    width: 8px;
+    height: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: var(--fondo);
+}
+
+::-webkit-scrollbar-thumb {
+    background: #494657;
+    border-radius: 10px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: var(--acento);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation: none !important;
+        transition: none !important;
+    }
+}
+
+/* VENTANA UNIVERSAL DE CONFIRMACION */
+
+.modal-confirmacion {
+    width: min(420px, calc(100% - 32px));
+    box-sizing: border-box;
+    margin: auto;
+    padding: 28px;
+    background: #2b2b38;
+    color: #efedf5;
+    border: 1px solid #45404f;
+    border-radius: 18px;
+    box-shadow: 0 20px 60px #0005;
+}
+
+.modal-confirmacion::backdrop {
+    background: rgba(12, 12, 18, 0.65);
+    backdrop-filter: blur(5px);
+}
+
+.confirmacion-icono {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 52px;
+    height: 52px;
+    background: #49323e;
+    color: #e9a4aa;
+    border-radius: 13px;
+    margin-bottom: 20px;
+}
+
+.confirmacion-icono svg {
+    width: 25px;
+    height: 25px;
+}
+
+.modal-confirmacion h2 {
+    font-size: 23px;
+    margin: 0 0 12px;
+}
+
+.modal-confirmacion p {
+    font-size: 14px;
+    line-height: 1.7;
+    color: #b3adbf;
+    margin: 0;
+}
+
+.confirmacion-botones {
+    display: flex;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    padding-top: 20px;
+    border-top: 1px solid #45404f;
+}

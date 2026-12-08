@@ -1,0 +1,300 @@
+/* LUMARIA RADIO */
+
+.panel-musica {
+    position: fixed;
+    top: 82px;
+    right: 20px;
+    width: 350px;
+    max-width: calc(100vw - 40px);
+    max-height: calc(100dvh - 102px);
+    overflow-y: auto;
+    background: #252530;
+    border: 1px solid #41414f;
+    border-radius: 18px;
+    box-shadow: 0 12px 40px #0004;
+    color: #efedf5;
+    z-index: 1000;
+}
+
+.panel-musica[hidden] {
+    display: none !important;
+}
+
+/* ENCABEZADO */
+
+.cabecera-musica {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px;
+    border-bottom: 1px solid #393946;
+}
+
+.marca-musica {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.marca-musica svg {
+    color: #b8a1ed;
+    width: 20px;
+}
+
+.marca-musica h2 {
+    font-size: 16px;
+    margin: 0;
+}
+
+.contenido-musica {
+    padding: 18px;
+}
+
+.contenido-musica > p {
+    font-size: 12px;
+    color: #aaa5b5;
+    margin: 0 0 18px;
+}
+
+/* PORTADA MUSICAL */
+
+.portada-radio {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 26px 15px;
+    background: linear-gradient(
+        145deg,
+        #443851,
+        #2b2939
+    );
+    border: 1px solid #51445f;
+    border-radius: 14px;
+    text-align: center;
+}
+
+.portada-radio > svg {
+    width: 48px;
+    height: 48px;
+    color: #b8a1ed;
+    margin-bottom: 8px;
+}
+
+.portada-radio > span {
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #b8a1ed;
+    font-weight: 600;
+}
+
+.portada-radio h3 {
+    font-size: 23px;
+    margin: 0;
+}
+
+.portada-radio p {
+    font-size: 12px;
+    color: #b9b3c6;
+    margin: 0;
+}
+
+/* CONTROLES */
+
+.controles-radio {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 22px;
+    padding: 20px 0;
+}
+
+.controles-radio button,
+.volumen-radio button {
+    cursor: pointer;
+}
+
+.boton-radio-principal {
+    display: grid;
+    place-items: center;
+    width: 54px;
+    height: 54px;
+    border: none;
+    border-radius: 50%;
+    background: #b8a1ed;
+    color: #252530;
+    cursor: pointer;
+    transition: transform .2s, background .2s;
+}
+
+.boton-radio-principal:hover {
+    background: #cbb9f5;
+    transform: scale(1.06);
+}
+
+.boton-radio-principal svg {
+    width: 24px;
+    height: 24px;
+}
+
+/* VOLUMEN */
+
+.volumen-radio {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 22px;
+}
+
+.volumen-radio input {
+    flex: 1;
+    min-width: 0;
+    accent-color: #b8a1ed;
+    cursor: pointer;
+}
+
+.volumen-radio span {
+    font-size: 11px;
+    color: #aaa5b5;
+    min-width: 30px;
+    text-align: right;
+}
+
+/* LISTA MUSICAL */
+
+.biblioteca-musical h3 {
+    font-size: 13px;
+    margin: 0 0 12px;
+}
+
+#lista-musical {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.pista-radio {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 11px 12px;
+    border: 1px solid transparent;
+    border-radius: 9px;
+    background: #2b2b38;
+    color: #efedf5;
+    font-family: inherit;
+    font-size: 12px;
+    text-align: left;
+    cursor: pointer;
+    transition: background .2s;
+}
+
+.pista-radio span {
+    flex: 1;
+}
+
+.pista-radio svg {
+    width: 16px;
+    height: 16px;
+    color: #b8a1ed;
+}
+
+.pista-radio:hover {
+    background: #353341;
+}
+
+.pista-radio.activo {
+    background: #393047;
+    border-color: #65547e;
+    color: #d4c4fa;
+}
+
+/* PRÓXIMAMENTE */
+
+.musica-proximamente {
+    margin-top: 20px;
+    padding-top: 16px;
+    border-top: 1px solid #393946;
+    text-align: center;
+}
+
+.musica-proximamente span {
+    color: #b8a1ed;
+    font-size: 9px;
+    letter-spacing: 2px;
+}
+
+.musica-proximamente p {
+    color: #8d899a;
+    font-size: 12px;
+    margin: 6px 0 0;
+}
+
+/* ADAPTACIÓN A MÓVILES */
+
+@media (max-width: 600px) {
+
+    .panel-musica {
+        top: 70px;
+        right: 12px;
+        width: 350px;
+        max-width: calc(100vw - 24px);
+        max-height: calc(100dvh - 90px);
+    }
+
+}
+
+/* BARRA DE VOLUMEN PERSONALIZADA */
+
+.volumen-radio input[type="range"] {
+    appearance: none;
+    -webkit-appearance: none;
+    flex: 1;
+    min-width: 0;
+    height: 5px;
+    padding: 0;
+    margin: 0;
+    border: none;
+    border-radius: 20px;
+    background: #494454;
+    box-shadow: none;
+    cursor: pointer;
+    outline: none;
+}
+
+.volumen-radio input[type="range"]::-webkit-slider-thumb {
+    appearance: none;
+    -webkit-appearance: none;
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 50%;
+    background: #b8a1ed;
+    cursor: grab;
+    transition: transform .2s;
+}
+
+.volumen-radio input[type="range"]::-webkit-slider-thumb:hover {
+    transform: scale(1.2);
+}
+
+.volumen-radio input[type="range"]::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border: none;
+    border-radius: 50%;
+    background: #b8a1ed;
+}
+
+.volumen-radio input[type="range"]:focus-visible {
+    outline: 2px solid #b8a1ed;
+    outline-offset: 5px;
+}
+
+.volumen-radio span {
+    color: #b8a1ed;
+    font-size: 11px;
+    font-weight: 500;
+}
